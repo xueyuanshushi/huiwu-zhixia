@@ -12,7 +12,7 @@ def docs():
             raw=path.read_text(encoding="utf-8")
             label={'00导航':'导航'}.get(group,group)
             rel=path.relative_to(root).as_posix()
-            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('旧设候选' if rel.startswith('人物/旧设/') else '人物总表' if rel=='人物/人物设定表.md' else '归档' if group=='归档' else '作者确认' if path.stem=='作者确认' else '讨论' if group in ('模板','大纲') or '待议' in rel else '试稿关联'))
+            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('旧设候选' if rel.startswith('人物/旧设/') else '人物设定' if group=='人物' and path.stem in ('林界','罗南','拉特','希尔','莉莉丝','程序员') else '人物总表' if rel=='人物/人物设定表.md' else '归档' if group=='归档' else '作者确认' if path.stem=='作者确认' else '讨论' if group in ('模板','大纲') or '待议' in rel else '试稿关联'))
 def search(text,archive=False,cat=None):
     terms=norm(text).split()
     for d in docs():
@@ -39,6 +39,13 @@ if __name__=='__main__':
     if args.更新:build()
     if args.词 or args.分类:
         hits=list(search(' '.join(args.词),args.含归档,args.分类))
+        terms=norm(' '.join(args.词)).split()
+        if terms:
+            def priority(hit):
+                d=hit[0]
+                current=d['state']=='人物设定' and any(t in norm(d['body'].splitlines()[0]) for t in terms)
+                return (not current, norm(d['title']) not in terms, d['state']=='旧设候选')
+            hits.sort(key=priority)
         for d,lines in hits:
             print('【'+d['state']+'】'+d['path'])
             for i,line in lines if args.全部 else lines[:3]:
