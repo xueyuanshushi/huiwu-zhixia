@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+__pycache__/
+*.pyc
+*.sqlite*
+*.tmp
+~$*
+.vscode/
+.idea/
+*.log
+私人草稿/
