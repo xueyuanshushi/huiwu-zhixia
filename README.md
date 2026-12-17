@@ -30,15 +30,18 @@
 
 ## 本项目的调用入口
 
-默认使用 `$huiwu-fiction`，也能按需要点名下列功能。每个入口只针对本书，连接的是本地版文字指南。
+从[本书主入口](.agents/skills/huiwu-fiction/SKILL.md)按问题调用。直接说想查什么即可，见[组合用法和六套来源](写作工具/来源.md)。只讨论时不自动出正文。
 
 |本书技能|上游技能|用途|
 |---|---|---|
+|[`$huiwu-ensemble`](.agents/skills/huiwu-ensemble/SKILL.md)|Story Skills、webnovel-writer、Sepia|比较多人对白、独立动机和配角作用，区分旧设与已有表现。|
+|[`$huiwu-tone`](.agents/skills/huiwu-tone/SKILL.md)|Story Skills|分析笑点、日常异常感和紧张感的切换。|
+|[`$huiwu-continuity`](.agents/skills/huiwu-continuity/SKILL.md)|chinese-webnovel-skills、Story Skills|核对知情、伤势、钱物、规则与反转依据。|
 |[`$huiwu-review`](.agents/skills/huiwu-review/SKILL.md)|story-review|为《灰雾之下》做起点长篇审稿，核查人物动机、章节吸引力和因果，不直接改文。|
-|[`$huiwu-polish`](.agents/skills/huiwu-polish/SKILL.md)|story-deslop|用于《灰雾之下》的局部润色、去生硬和重复表达，保持原剧情。|
+|[`$huiwu-polish`](.agents/skills/huiwu-polish/SKILL.md)|story-deslop、Sepia|用于《灰雾之下》的局部润色、去生硬和重复表达，保持原剧情。|
 |[`$huiwu-threads`](.agents/skills/huiwu-threads/SKILL.md)|webnovel-query|在《灰雾之下》中检索伏笔、时间线、角色知情边界和持有物。|
-|[`$huiwu-pacing`](.agents/skills/huiwu-pacing/SKILL.md)|webnovel-review|核对《灰雾之下》的章纲、篇幅、场面节奏和章节衔接。|
-|[`$huiwu-outline`](.agents/skills/huiwu-outline/SKILL.md)|chinese-novelist|在《灰雾之下》讨论角色卡、对白、卷纲或单章设计。|
+|[`$huiwu-pacing`](.agents/skills/huiwu-pacing/SKILL.md)|webnovel-review、Story Skills|核对《灰雾之下》的章纲、篇幅、场面节奏和章节衔接。|
+|[`$huiwu-outline`](.agents/skills/huiwu-outline/SKILL.md)|chinese-novelist、Story Skills|在《灰雾之下》讨论角色卡、对白、卷纲或单章设计。|
 
 ## 直接在聊天里说
 
