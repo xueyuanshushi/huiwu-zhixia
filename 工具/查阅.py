@@ -12,7 +12,7 @@ def docs():
             raw=path.read_text(encoding="utf-8")
             label={'00导航':'导航'}.get(group,group)
             rel=path.relative_to(root).as_posix()
-            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('归档' if group=='归档' else '作者确认' if path.stem=='作者确认' else '讨论' if group in ('模板','大纲') or '待议' in rel else '试稿关联'))
+            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('旧设候选' if rel.startswith('人物/旧设/') else '人物总表' if rel=='人物/人物设定表.md' else '归档' if group=='归档' else '作者确认' if path.stem=='作者确认' else '讨论' if group in ('模板','大纲') or '待议' in rel else '试稿关联'))
 def search(text,archive=False,cat=None):
     terms=norm(text).split()
     for d in docs():
