@@ -9,7 +9,7 @@
 <script type="application/json" id="data">__BOOKDATA__</script>
 <script>
 const $=id=>document.getElementById(id), all=JSON.parse($('data').textContent),norm=s=>s.normalize('NFKC').toLowerCase(), E=(tag,p,t='')=>{let el=document.createElement(tag);el.textContent=t;p.append(el);return el}
-let cat='全部',selected=all.find(d=>d.title==='当前进度'),words=[]
+let cat='全部',selected=all.find(d=>d.title==='创作接续'),words=[]
 function hilite(el,str){
  if(!words.length){el.append(str);return}
  let pattern=words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),re=new RegExp('('+pattern+')','ig')
