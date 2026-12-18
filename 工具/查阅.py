@@ -44,7 +44,9 @@ if __name__=='__main__':
             def priority(hit):
                 d=hit[0]
                 current=d['state']=='人物设定' and any(t in norm(d['body'].splitlines()[0]) for t in terms)
-                return (not current, norm(d['title']) not in terms, d['state']=='旧设候选')
+                # 同样命中时先查现行记录。指定标题仍然可直达原件、讨论或旧卡。
+                status={'讨论':1, '旧设候选':2, '归档':3}.get(d['state'],0)
+                return (not current, norm(d['title']) not in terms, status, d['title']=='术语索引')
             hits.sort(key=priority)
         for d,lines in hits:
             print('【'+d['state']+'】'+d['path'])

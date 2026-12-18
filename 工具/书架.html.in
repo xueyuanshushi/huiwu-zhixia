@@ -42,7 +42,8 @@ function draw(){
  $('nav').replaceChildren();for(let c of cats){let b=E('button',$('nav'),c);if(c===cat)b.className='on';b.onclick=()=>{cat=c;draw()}}
  let hits=all.filter(d=>($('old').checked||d.cat!=='归档')&&(cat==='全部'||d.cat===cat)&&words.every(w=>norm(d.path+' '+d.body).includes(w)))
  const rank=d=>words.reduce((n,w)=>n+(d.state==='人物设定'&&norm(d.body.split('\n')[0]).includes(w)?12:norm(d.title)===w?10:norm(d.title).includes(w)?4:0),0)-(d.cat==='归档'?20:0)
- hits.sort((a,b)=>rank(b)-rank(a)||(words.length?Number(a.state==='旧设候选')-Number(b.state==='旧设候选'):0)||(words.length?Number(b.body.split("\n")[0].includes(words[0]))-Number(a.body.split("\n")[0].includes(words[0])):0))
+ const sourceOrder=d=>words.length?({'讨论':1,'旧设候选':2,'归档':3}[d.state]??(d.title==='术语索引'?0.5:0)):0
+ hits.sort((a,b)=>rank(b)-rank(a)||sourceOrder(a)-sourceOrder(b)||(words.length?Number(b.body.split("\n")[0].includes(words[0]))-Number(a.body.split("\n")[0].includes(words[0])):0))
  if(!hits.includes(selected))selected=hits[0]
  $('count').textContent=hits.length+' 份';$('list').replaceChildren()
  for(let d of hits){let b=E('button',$('list'));E('i',b,d.state==='旧设候选'?'旧设':d.cat);E('strong',b,d.title)
