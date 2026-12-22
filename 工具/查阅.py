@@ -12,7 +12,7 @@ def docs():
             raw=path.read_text(encoding="utf-8")
             label={'00导航':'导航'}.get(group,group)
             rel=path.relative_to(root).as_posix()
-            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('接续导航' if rel=='00导航/创作接续.md' else '旧设候选' if rel.startswith('人物/旧设/') else '人物设定' if group=='人物' and path.stem in ('林界','莱昂','拉特','希尔','莉莉丝','程序员') else '人物总表' if rel=='人物/人物设定表.md' else '归档' if group=='归档' else '作者确认' if path.stem=='作者确认' or rel=='大纲/全书方向.md' else '讨论' if group in ('模板','大纲') or '待议' in rel or '候选名' in rel else '设定' if group=='设定' else '工作记录'))
+            yield dict(cat=label, path=rel, title=path.stem, body=raw, state=('接续导航' if rel=='00导航/创作接续.md' else '旧设候选' if rel.startswith('人物/旧设/') else '人物设定' if group=='人物' and path.stem in ('林界','莱昂','拉特','希尔','莉莉丝','程序员') else '人物总表' if rel=='人物/人物设定表.md' else '归档' if group=='归档' else '作者确认' if path.stem=='作者确认' or rel=='大纲/全书方向.md' else '讨论' if group in ('模板','大纲') or '待议' in rel or '候选名' in rel else '设定' if group=='设定' else '草稿' if group=='正文' and '草稿' in path.stem else '工作记录'))
 def search(text,archive=False,cat=None):
     terms=norm(text).split()
     for d in docs():
