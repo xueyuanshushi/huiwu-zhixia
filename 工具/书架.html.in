@@ -20,6 +20,9 @@ function parts(el,s,d){
  let m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
  if(!m){hilite(el,part);continue}
  let p=d.path.split('/');p.pop();for(let a of m[2].split('/'))a==='..'?p.pop():p.push(a)
+ if(d.path==='发布/README.md' && /^封面[/][^/]+[.]jpg$/.test(m[2])){
+   let a=E('a',el,m[1]);a.href=p.join('/');a.target='_blank';a.rel='noopener';continue
+ }
  let dest=all.find(x=>x.path===p.join('/'));if(!dest){el.append(m[1]);continue}
  let b=E('button',el,m[1]);b.className='inlink';b.onclick=()=>{$('q').value='';cat='全部';selected=dest;if(dest.cat==='归档')$('old').checked=true;draw()}
  }}
